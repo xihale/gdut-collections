@@ -68,16 +68,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
       </div>
 
       <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 border-t pt-3 text-xs text-muted-foreground">
-        <a
-          href={project.url}
-          target="_blank"
-          rel="noreferrer"
-          className="relative z-10 flex min-w-0 items-center gap-1.5 transition-colors hover:text-foreground"
-        >
-          <GlobeIcon className="size-3.5 shrink-0" />
-          <span className="truncate font-mono">{siteUrlLabel(project.url)}</span>
-        </a>
-        {project.repoUrl && (
+        {project.repoUrl && project.repoUrl === project.url ? (
           <a
             href={project.repoUrl}
             target="_blank"
@@ -88,6 +79,30 @@ function ProjectCard({ project }: { project: ProjectItem }) {
             <span className="truncate">{repoLabel(project.repoUrl)}</span>
             <ExternalLinkIcon className="size-3 shrink-0" />
           </a>
+        ) : (
+          <>
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noreferrer"
+              className="relative z-10 flex min-w-0 items-center gap-1.5 transition-colors hover:text-foreground"
+            >
+              <GlobeIcon className="size-3.5 shrink-0" />
+              <span className="truncate font-mono">{siteUrlLabel(project.url)}</span>
+            </a>
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="relative z-10 flex min-w-0 items-center gap-1 font-mono transition-colors hover:text-foreground"
+              >
+                <GitBranchIcon className="size-3 shrink-0" />
+                <span className="truncate">{repoLabel(project.repoUrl)}</span>
+                <ExternalLinkIcon className="size-3 shrink-0" />
+              </a>
+            )}
+          </>
         )}
       </div>
     </article>

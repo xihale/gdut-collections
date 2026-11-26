@@ -11,6 +11,8 @@ import type { ProjectItem } from '@/data/projects'
 import { repoLabel, siteUrlLabel } from '@/lib/site'
 
 export function ProjectDetail({ project }: { project: ProjectItem }) {
+  const isRepoOnly = Boolean(project.repoUrl && project.repoUrl === project.url)
+
   return (
     <div className="space-y-6 sm:space-y-8">
       <div>
@@ -50,28 +52,43 @@ export function ProjectDetail({ project }: { project: ProjectItem }) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 pt-1">
-          <a
-            href={project.url}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-          >
-            <GlobeIcon className="size-4" />
-            访问
-            <ExternalLinkIcon className="size-3.5" />
-          </a>
-
-          {project.repoUrl && (
+          {isRepoOnly && project.repoUrl ? (
             <a
               href={project.repoUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border bg-card px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
             >
               <GitBranchIcon className="size-4" />
               源码
               <ExternalLinkIcon className="size-3.5" />
             </a>
+          ) : (
+            <>
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+              >
+                <GlobeIcon className="size-4" />
+                访问
+                <ExternalLinkIcon className="size-3.5" />
+              </a>
+
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border bg-card px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                >
+                  <GitBranchIcon className="size-4" />
+                  源码
+                  <ExternalLinkIcon className="size-3.5" />
+                </a>
+              )}
+            </>
           )}
         </div>
       </section>
@@ -125,19 +142,21 @@ export function ProjectDetail({ project }: { project: ProjectItem }) {
         <aside className="space-y-4 rounded-2xl border bg-card p-5">
           <h2 className="text-sm font-semibold tracking-tight">信息</h2>
           <dl className="space-y-3 text-xs">
-            <div className="flex items-start justify-between gap-3">
-              <dt className="shrink-0 text-muted-foreground">域名</dt>
-              <dd className="min-w-0 truncate font-mono text-foreground">
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:underline"
-                >
-                  {siteUrlLabel(project.url)}
-                </a>
-              </dd>
-            </div>
+            {!isRepoOnly && (
+              <div className="flex items-start justify-between gap-3">
+                <dt className="shrink-0 text-muted-foreground">域名</dt>
+                <dd className="min-w-0 truncate font-mono text-foreground">
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:underline"
+                  >
+                    {siteUrlLabel(project.url)}
+                  </a>
+                </dd>
+              </div>
+            )}
             <div className="flex items-start justify-between gap-3">
               <dt className="shrink-0 text-muted-foreground">范围</dt>
               <dd className="text-foreground">
