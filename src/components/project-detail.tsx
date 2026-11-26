@@ -99,9 +99,9 @@ export function ProjectDetail({ project }: { project: ProjectItem }) {
           className="flex items-start gap-3 rounded-2xl border border-wait/35 bg-wait/10 px-4 py-3.5 text-sm"
         >
           <AlertTriangleIcon className="mt-0.5 size-4 shrink-0 text-wait" />
-          <div className="space-y-0.5">
+          <div className="min-w-0 space-y-0.5">
             <p className="font-medium text-foreground">仅校内访问</p>
-            <p className="text-xs leading-relaxed text-muted-foreground">
+            <p className="break-words text-xs leading-relaxed text-muted-foreground">
               {project.campusNote ?? '需连接广工校园网。'}
             </p>
           </div>
@@ -118,10 +118,10 @@ export function ProjectDetail({ project }: { project: ProjectItem }) {
         </div>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <section className="space-y-4 rounded-2xl border bg-card p-5 lg:col-span-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <section className="min-w-0 space-y-4 rounded-2xl border bg-card p-5 lg:col-span-2">
           <h2 className="text-sm font-semibold tracking-tight">简介</h2>
-          <p className="text-sm leading-relaxed text-muted-foreground">
+          <p className="break-words text-sm leading-relaxed text-muted-foreground">
             {project.description}
           </p>
           {project.highlights && project.highlights.length > 0 && (
@@ -131,7 +131,7 @@ export function ProjectDetail({ project }: { project: ProjectItem }) {
                 {project.highlights.map((item) => (
                   <li key={item} className="flex items-start gap-2">
                     <span className="mt-2 size-1.5 shrink-0 rounded-full bg-ok" />
-                    <span>{item}</span>
+                    <span className="min-w-0 break-words">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -139,18 +139,18 @@ export function ProjectDetail({ project }: { project: ProjectItem }) {
           )}
         </section>
 
-        <aside className="space-y-4 rounded-2xl border bg-card p-5">
+        <aside className="min-w-0 space-y-4 rounded-2xl border bg-card p-5">
           <h2 className="text-sm font-semibold tracking-tight">信息</h2>
           <dl className="space-y-3 text-xs">
             {!isRepoOnly && (
               <div className="flex items-start justify-between gap-3">
                 <dt className="shrink-0 text-muted-foreground">域名</dt>
-                <dd className="min-w-0 truncate font-mono text-foreground">
+                <dd className="min-w-0 flex-1 text-right font-mono text-foreground">
                   <a
                     href={project.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:underline"
+                    className="block truncate hover:underline"
                   >
                     {siteUrlLabel(project.url)}
                   </a>
@@ -166,24 +166,28 @@ export function ProjectDetail({ project }: { project: ProjectItem }) {
             {project.author && (
               <div className="flex items-start justify-between gap-3">
                 <dt className="shrink-0 text-muted-foreground">作者</dt>
-                <dd className="font-mono text-foreground">{project.author}</dd>
+                <dd className="min-w-0 truncate font-mono text-foreground">
+                  {project.author}
+                </dd>
               </div>
             )}
             {project.license && (
               <div className="flex items-start justify-between gap-3">
                 <dt className="shrink-0 text-muted-foreground">协议</dt>
-                <dd className="font-mono text-foreground">{project.license}</dd>
+                <dd className="min-w-0 truncate font-mono text-foreground">
+                  {project.license}
+                </dd>
               </div>
             )}
             {project.repoUrl && (
               <div className="flex items-start justify-between gap-3">
                 <dt className="shrink-0 text-muted-foreground">仓库</dt>
-                <dd className="min-w-0 truncate font-mono text-foreground">
+                <dd className="min-w-0 flex-1 text-right font-mono text-foreground">
                   <a
                     href={project.repoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:underline"
+                    className="block truncate hover:underline"
                   >
                     {repoLabel(project.repoUrl)}
                   </a>

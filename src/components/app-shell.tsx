@@ -6,12 +6,12 @@ import { SITE } from '@/lib/site'
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex min-h-dvh flex-col overflow-x-clip">
       <header className="sticky top-0 z-20 border-b bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6">
-          <Link href="/" className="flex shrink-0 items-center gap-2.5">
+          <Link href="/" className="flex min-w-0 items-center gap-2.5">
             <Logo className="size-7 shrink-0" />
-            <span className="whitespace-nowrap text-sm font-semibold tracking-tight">
+            <span className="truncate whitespace-nowrap text-sm font-semibold tracking-tight">
               {SITE.title}
             </span>
           </Link>
@@ -35,7 +35,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-3.5 py-5 sm:px-6 sm:py-10">
+      <main className="mx-auto w-full min-w-0 max-w-5xl flex-1 px-3.5 py-5 sm:px-6 sm:py-10">
         {children}
       </main>
 

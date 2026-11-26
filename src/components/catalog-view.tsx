@@ -24,7 +24,7 @@ const SCOPE_OPTIONS: { value: ScopeFilter; label: string }[] = [
 
 function ProjectCard({ project }: { project: ProjectItem }) {
   return (
-    <article className="group surface relative flex flex-col gap-3.5 rounded-2xl border bg-card p-4 sm:p-5">
+    <article className="group surface relative flex min-w-0 flex-col gap-3.5 rounded-2xl border bg-card p-4 sm:p-5">
       <Link
         href={`/project/${project.slug}/`}
         aria-label={`查看 ${project.name} 详情`}
@@ -42,8 +42,8 @@ function ProjectCard({ project }: { project: ProjectItem }) {
         </div>
       )}
 
-      <div className="flex items-start justify-between gap-2.5">
-        <h2 className="truncate text-base font-semibold tracking-tight">
+      <div className="flex min-w-0 items-start justify-between gap-2.5">
+        <h2 className="min-w-0 truncate text-base font-semibold tracking-tight">
           {project.name}
         </h2>
         <CampusBadge campusOnly={project.campusOnly} />
@@ -67,13 +67,13 @@ function ProjectCard({ project }: { project: ProjectItem }) {
         ))}
       </div>
 
-      <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 border-t pt-3 text-xs text-muted-foreground">
+      <div className="mt-auto flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 border-t pt-3 text-xs text-muted-foreground">
         {project.repoUrl && project.repoUrl === project.url ? (
           <a
             href={project.repoUrl}
             target="_blank"
             rel="noreferrer"
-            className="relative z-10 flex min-w-0 items-center gap-1 font-mono transition-colors hover:text-foreground"
+            className="relative z-10 flex min-w-0 max-w-full items-center gap-1 font-mono transition-colors hover:text-foreground"
           >
             <GitBranchIcon className="size-3 shrink-0" />
             <span className="truncate">{repoLabel(project.repoUrl)}</span>
@@ -85,7 +85,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
               href={project.url}
               target="_blank"
               rel="noreferrer"
-              className="relative z-10 flex min-w-0 items-center gap-1.5 transition-colors hover:text-foreground"
+              className="relative z-10 flex min-w-0 max-w-full items-center gap-1.5 transition-colors hover:text-foreground"
             >
               <GlobeIcon className="size-3.5 shrink-0" />
               <span className="truncate font-mono">{siteUrlLabel(project.url)}</span>
@@ -95,7 +95,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
                 href={project.repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="relative z-10 flex min-w-0 items-center gap-1 font-mono transition-colors hover:text-foreground"
+                className="relative z-10 flex min-w-0 max-w-full items-center gap-1 font-mono transition-colors hover:text-foreground"
               >
                 <GitBranchIcon className="size-3 shrink-0" />
                 <span className="truncate">{repoLabel(project.repoUrl)}</span>
@@ -145,11 +145,11 @@ export function CatalogView() {
         </p>
       </section>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div
           role="group"
           aria-label="访问范围筛选"
-          className="inline-flex w-fit items-center gap-1 rounded-full border bg-card p-1"
+          className="inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-full border bg-card p-1"
         >
           {SCOPE_OPTIONS.map((opt) => (
             <button
@@ -168,7 +168,7 @@ export function CatalogView() {
           ))}
         </div>
 
-        <div className="relative w-full sm:max-w-xs">
+        <div className="relative w-full min-w-0 sm:max-w-xs">
           <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
           <input
             type="search"
@@ -187,7 +187,7 @@ export function CatalogView() {
           <p className="text-sm font-medium">无匹配项</p>
         </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
