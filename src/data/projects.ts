@@ -177,25 +177,6 @@ export const PROJECTS: ProjectItem[] = [
     author: 'xihale',
   },
   {
-    slug: 'gdut-course-grabber',
-    name: 'GDUT 抢课助手',
-    tagline: '广工教务选课辅助工具，支持二进制、Docker 与源码运行。',
-    description:
-      '开源的广工教务系统选课辅助工具，提供跨平台预编译二进制与 Docker 部署方式，持续维护适配教务系统。',
-    highlights: [
-      '提供预编译二进制，解压即用',
-      '支持 Docker 一键运行',
-      '持续维护，按 AGPL-3.0 开源',
-    ],
-    url: 'https://github.com/GDUTMeow/gdut-course-grabber',
-    repoUrl: 'https://github.com/GDUTMeow/gdut-course-grabber',
-    campusOnly: false,
-    category: '学习工具',
-    tags: ['选课', '教务', 'Docker'],
-    author: 'GDUTMeow',
-    license: 'AGPL-3.0',
-  },
-  {
     slug: 'undergrad-study-notes',
     name: '自动化 & 集成学院笔记',
     tagline: '广工自动化与集成电路学院本科课程学习笔记整理。',
