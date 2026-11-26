@@ -1,26 +1,16 @@
-'use client'
-
 import Link from 'next/link'
 import {
-  ActivityIcon,
   AlertTriangleIcon,
   ArrowLeftIcon,
   ExternalLinkIcon,
   GitBranchIcon,
   GlobeIcon,
-  Loader2Icon,
 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { useReachability } from '@/components/reachability-provider'
-import { CampusBadge, StatusBadge } from '@/components/status-badge'
+import { CampusBadge } from '@/components/status-badge'
 import type { ProjectItem } from '@/data/projects'
 import { repoLabel, siteUrlLabel } from '@/lib/site'
 
 export function ProjectDetail({ project }: { project: ProjectItem }) {
-  const { results, probeOne } = useReachability()
-  const result = results[project.slug]
-  const isProbing = result?.status === 'probing'
-
   return (
     <div className="space-y-6 sm:space-y-8">
       <div>
@@ -29,7 +19,7 @@ export function ProjectDetail({ project }: { project: ProjectItem }) {
           className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeftIcon className="size-3.5" />
-          返回收录列表
+          返回
         </Link>
       </div>
 
@@ -39,7 +29,6 @@ export function ProjectDetail({ project }: { project: ProjectItem }) {
             {project.name}
           </h1>
           <CampusBadge campusOnly={project.campusOnly} />
-          <StatusBadge result={result} />
         </div>
 
         <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -68,7 +57,7 @@ export function ProjectDetail({ project }: { project: ProjectItem }) {
             className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
           >
             <GlobeIcon className="size-4" />
-            访问站点
+            访问
             <ExternalLinkIcon className="size-3.5" />
           </a>
 
@@ -80,25 +69,10 @@ export function ProjectDetail({ project }: { project: ProjectItem }) {
               className="inline-flex h-9 items-center gap-1.5 rounded-lg border bg-card px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
             >
               <GitBranchIcon className="size-4" />
-              开源仓库
+              源码
               <ExternalLinkIcon className="size-3.5" />
             </a>
           )}
-
-          <Button
-            type="button"
-            size="lg"
-            variant="outline"
-            disabled={isProbing}
-            onClick={() => probeOne(project)}
-          >
-            {isProbing ? (
-              <Loader2Icon className="animate-spin" />
-            ) : (
-              <ActivityIcon />
-            )}
-            {isProbing ? '检测中...' : '检测可达性'}
-          </Button>
         </div>
       </section>
 
@@ -109,10 +83,9 @@ export function ProjectDetail({ project }: { project: ProjectItem }) {
         >
           <AlertTriangleIcon className="mt-0.5 size-4 shrink-0 text-wait" />
           <div className="space-y-0.5">
-            <p className="font-medium text-foreground">仅限广工校园网内访问</p>
+            <p className="font-medium text-foreground">仅校内访问</p>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              {project.campusNote ??
-                '该站点部署于校内网络环境，请在连接广东工业大学校园网（或校内 VPN）后访问与探测。'}
+              {project.campusNote ?? '需连接广工校园网。'}
             </p>
           </div>
         </div>
@@ -130,13 +103,13 @@ export function ProjectDetail({ project }: { project: ProjectItem }) {
 
       <div className="grid gap-4 lg:grid-cols-3">
         <section className="space-y-4 rounded-2xl border bg-card p-5 lg:col-span-2">
-          <h2 className="text-sm font-semibold tracking-tight">项目简介</h2>
+          <h2 className="text-sm font-semibold tracking-tight">简介</h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
             {project.description}
           </p>
           {project.highlights && project.highlights.length > 0 && (
             <div className="space-y-2 border-t pt-4">
-              <h3 className="text-xs font-medium text-foreground">核心特性</h3>
+              <h3 className="text-xs font-medium text-foreground">特性</h3>
               <ul className="space-y-1.5 text-sm text-muted-foreground">
                 {project.highlights.map((item) => (
                   <li key={item} className="flex items-start gap-2">
@@ -150,10 +123,10 @@ export function ProjectDetail({ project }: { project: ProjectItem }) {
         </section>
 
         <aside className="space-y-4 rounded-2xl border bg-card p-5">
-          <h2 className="text-sm font-semibold tracking-tight">收录信息</h2>
+          <h2 className="text-sm font-semibold tracking-tight">信息</h2>
           <dl className="space-y-3 text-xs">
             <div className="flex items-start justify-between gap-3">
-              <dt className="shrink-0 text-muted-foreground">访问域名</dt>
+              <dt className="shrink-0 text-muted-foreground">域名</dt>
               <dd className="min-w-0 truncate font-mono text-foreground">
                 <a
                   href={project.url}
@@ -166,26 +139,26 @@ export function ProjectDetail({ project }: { project: ProjectItem }) {
               </dd>
             </div>
             <div className="flex items-start justify-between gap-3">
-              <dt className="shrink-0 text-muted-foreground">访问范围</dt>
+              <dt className="shrink-0 text-muted-foreground">范围</dt>
               <dd className="text-foreground">
-                {project.campusOnly ? '仅广工校园网' : '公网可访问'}
+                {project.campusOnly ? '仅校内' : '公网'}
               </dd>
             </div>
             {project.author && (
               <div className="flex items-start justify-between gap-3">
-                <dt className="shrink-0 text-muted-foreground">作者 / 维护</dt>
+                <dt className="shrink-0 text-muted-foreground">作者</dt>
                 <dd className="font-mono text-foreground">{project.author}</dd>
               </div>
             )}
             {project.license && (
               <div className="flex items-start justify-between gap-3">
-                <dt className="shrink-0 text-muted-foreground">开源协议</dt>
+                <dt className="shrink-0 text-muted-foreground">协议</dt>
                 <dd className="font-mono text-foreground">{project.license}</dd>
               </div>
             )}
             {project.repoUrl && (
               <div className="flex items-start justify-between gap-3">
-                <dt className="shrink-0 text-muted-foreground">代码仓库</dt>
+                <dt className="shrink-0 text-muted-foreground">仓库</dt>
                 <dd className="min-w-0 truncate font-mono text-foreground">
                   <a
                     href={project.repoUrl}
