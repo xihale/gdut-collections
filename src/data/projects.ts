@@ -266,6 +266,23 @@ export const PROJECTS: ProjectItem[] = [
     author: 'GDUT-ADSec',
   },
   {
+    slug: 'gdut-radio-club',
+    name: '广工无线电社',
+    tagline: '广东工业大学无线电社开源组织，相关社团项目整理与归档',
+    description:
+      '广东工业大学信息工程学院无线电社开源组织，整理业余无线电入门、考证与硬件实践资料。',
+    highlights: [
+      '广工无线电社开源仓库组织',
+      '项目入门指导与公益项目源代码',
+    ],
+    url: 'https://github.com/GDUTRadioClub',
+    repoUrl: 'https://github.com/GDUTRadioClub',
+    campusOnly: false,
+    category: '社团组织',
+    tags: ['无线电', '电子技术', '嵌入式开发'],
+    author: 'GDUTRadioClub',
+  },
+  {
     slug: 'gdutday',
     name: '日在广工',
     tagline: '广工民间校园服务开源组织，维护小程序、课表库与资料存盘。',
@@ -299,6 +316,24 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['Word', '毕业论文', '模板'],
     author: 'sikouhjw',
     license: 'LPPL-1.3c',
+  },
+  {
+    slug: 'overleaf-in-gdut',
+    name: 'Overleaf in GDUT',
+    tagline: '广东工业大学校内 Overleaf 服务，支持 LaTeX 在线编辑与编译。',
+    description:
+      '提供基于 ShareLatex 的 LaTeX 全量在线编辑与编译服务，方便广工学子进行论文写作与排版  。',
+    highlights: [
+      '支持校园网重定向告诉访问',
+      '不限次数在线编辑与编译 LaTeX 文档',
+    ],
+    url: 'https://overleaf.bi7khi.xyz',
+    repoUrl: 'https://overleaf.bi7khi.xyz',
+    campusOnly: false,
+    category: '论文编辑与渲染',
+    tags: ['ShareLatex', '毕业论文'],
+    author: 'BI7KHI',
+    license: 'AGPL-3.0 license',
   },
   {
     slug: 'gdut-undergraduate-thesis',
