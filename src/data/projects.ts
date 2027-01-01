@@ -245,6 +245,7 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: 'https://github.com/GDUTRadioClub/GDUT_HAM-Wiki',
     campusOnly: false,
     category: '社团组织',
+    image: '/images/argdutwiki.webp',
     tags: ['无线电', 'Wiki', '社团'],
     author: 'GDUTRadioClub',
   },
